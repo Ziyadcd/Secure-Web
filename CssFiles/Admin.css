@@ -1,0 +1,52 @@
+.TAB {
+    width: 90%;      
+    max-width: 1000px;
+    margin: auto;
+    overflow-x: auto;
+    padding: 20px;
+        border: solid 4px white;
+            box-shadow: 3px 3px 3px wheat;
+    background-color: grey;
+
+}
+.but{
+    padding: 10px;
+    background-color: antiquewhite;
+    text-decoration: none;
+    display: inline-block;
+    border-radius: 4px;
+}
+.but2{
+    display: flex;
+    justify-content: center;
+}
+a{
+    padding: 20px;
+    margin: 20px;
+}
+body{
+     background-image: url("../photo/space.jpg");
+       background-repeat: no-repeat;
+   background-size: cover;
+    background-position: center
+}
+th,td{
+    border: none 3px black;
+    padding: 10px;
+}
+
+.TAB0{
+     display: flex;
+    justify-content: center;
+}
+h3{
+    text-align: center;
+    font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+
+table{
+    width: 100%;
+        border-collapse: collapse;
+color: black;
+
+}

@@ -1,0 +1,146 @@
+
+
+body{
+     background-image: url("../photo/space2.jpg");
+   background-size: cover;
+}
+
+a{
+    margin: 20px;
+}
+
+.guide{
+        border-radius: 5px;
+
+    text-align: center;
+    background-color: black;
+    margin-top: 40px;
+    position: absolute;
+    top:500px;
+    color: wheat;
+    width: 400px;
+    height: 280px;
+    box-shadow: 3px 3px 3px white;
+    right:500px;
+    border:solid white 3px ;
+}
+
+.h4guide{
+       text-align:center;
+    text-decoration: underline;
+}
+.Game2{
+    display: flex;
+    justify-content: center;
+    margin-top: 40px;
+}
+.rank{
+    position: absolute;
+    right:470px;
+    color: wheat;
+}
+header{
+    color: red;
+    text-align: center;
+    font-weight: bold;
+    background:linear-gradient(to right,white,grey);
+    height: 50px;
+    padding: 5px 5px;
+    padding-bottom: 20px;
+    
+}
+.Top3{
+    text-decoration: underline;
+    color:darkgoldenrod
+}
+
+.Game p {
+    position: absolute;
+    top: 105px;
+    color: wheat;
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+.Game{
+    display: flex;
+    justify-content: center;
+    color: black;
+    font-weight: 900;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    border: solid 3px white;
+    box-shadow: 3px 3px 3px white;
+    width: 500px;
+    height: 300px;
+}
+.HE{
+    position: absolute;
+    top:170px;
+    
+}
+.Us3{
+    margin-left: 40px;
+   margin-top: 20px;
+   width: 300px;
+   height: 300px;
+   position: absolute;
+   right: 40px;
+   top: 210px;
+   width:200px;
+
+}
+span{
+    color: GREEN;
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+}
+.Us2{
+       box-shadow: 4px 4px 4px wheat;
+       background-color: white;
+    color: wheat;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border: solid 3px wheat;
+    width: 200px;
+    height: 300px;
+    margin: 10px;
+        border-radius: 5px;
+
+}
+.Us2 p{
+    color: black;
+}
+.hello{
+    color: black;
+    border: solid 3px white;
+    box-shadow: 3px 3px 3px white;
+    margin: 20px auto;
+width: 250px;
+height: 400px;
+box-sizing: border-box;
+    overflow-y: auto;
+display: flex;
+justify-content: start;
+ background-color: #f0f8ff; /* light blue background */
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #333;
+      gap: 12px;
+
+}
+.new{
+    padding-top: 20px;
+}
+.but{
+    background-color: aliceblue;
+    border-radius: 4px;
+    text-decoration: none;
+    display: inline-block;
+    padding: 10px;
+    
+}
+.count{
+    position: absolute;
+    right:50px;
+    top:90px;
+    color:aliceblue;
+}
