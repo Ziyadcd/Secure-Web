@@ -1,5 +1,7 @@
 <?php
 session_start();
+include 'Security_headers.php';
+
 if($_SESSION["Us"] === NULL){
     header("location: SignIn.php");
 }

@@ -1,0 +1,22 @@
+# Clickjacking Protection
+
+Clickjacking is an attack where a malicious site loads our site inside a hidden
+iframe and tricks the user into clicking on actions they did not intend (such as
+submitting a form or making a transaction).
+
+## Fix Applied
+To prevent this, HTTP security headers were added:
+
+- X-Frame-Options: DENY
+- Content-Security-Policy: frame-ancestors 'none'
+
+These headers block our site from being embedded inside iframes on other domains,
+effectively mitigating clickjacking attacks.
+
+## Verification
+You can verify protection by running:
+    curl -I http://localhost/
+
+The response should include:
+    X-Frame-Options: DENY
+    Content-Security-Policy: frame-ancestors 'none'

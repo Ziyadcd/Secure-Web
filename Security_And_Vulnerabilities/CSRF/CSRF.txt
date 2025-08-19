@@ -1,0 +1,51 @@
+Session Hijacking Protection Using Tokens
+
+Previously, the site was vulnerable to session hijacking. An attacker could potentially craft a request or reuse a session cookie to access protected pages directly, bypassing the login process. For example, submitting POST requests with arbitrary data could trick the server into thinking the user was authenticated.
+example:
+<?php 
+session_start();
+
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attack</title>
+</head>
+<body onload="document.forms[0].submit()" >
+    <form action="http://localhost/SiteW/UserN.php" method="post">
+<input type="hidden" value="this bro cooked" name="said">
+    </form>
+</body>
+</html>
+
+To prevent this, I implemented a token-based verification system:
+
+Token generation on login: When a user logs in successfully, a random, cryptographically secure token (bin2hex(random_bytes(32))) is generated and stored in $_SESSION.
+
+Token submission with forms: The token is included as a hidden field in forms that require authentication.
+
+Validation on sensitive pages: On pages like UserN.php or admin management pages, the server checks if the token submitted matches the session token.
+
+Reject unauthorized access: If the token is missing or does not match, the server terminates the request (die()) and prevents access.
+
+This ensures:
+
+Only users who logged in properly can access protected pages.
+
+Even if someone steals the session ID or tries to forge a POST request (like the attack example below), the server will reject it.
+
+Tokens are unique per session, making session hijacking or request forgery ineffective.
+
+how token created in SignIn.php
+
+if(password_verify($_POST["password"],$result["passwrd"]) && $JA<= 3 && $result["Btime"]===NULL){
+    $_SESSION["Key2"]=bin2hex(random_bytes(32));
+    echo'<form id="send" action="UserN.php" method="POST">
+        <input type="hidden" name="Key2"  value="'.$_SESSION["Key2"].'">
+    </form>
+    <script>
+    document.getElementById("send").submit()
+    </script>
+    ';

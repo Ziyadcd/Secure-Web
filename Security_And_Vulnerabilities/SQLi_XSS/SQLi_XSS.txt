@@ -1,0 +1,32 @@
+SQL Injection Protection
+
+The site was initially vulnerable to SQL injection where an attacker could manipulate input fields (like username or password) to execute arbitrary SQL queries This could lead to unauthorized access data leakage or data modification.
+
+To fix this:
+
+Prepared statements with bound parameters:
+All database queries now use prepared statements ($conn->prepare() and $stmt->bind_param()). This ensures that user input is treated as data, not executable SQL code.
+
+Example:
+
+$stmt = $conn->prepare("SELECT * FROM users WHERE nom = ?");
+$stmt->bind_param("s", $_POST["Nom"]);
+$stmt->execute();
+$result = $stmt->get_result();
+
+Input validation on registration:
+
+Usernames must be between 4 and 8 characters.
+
+Passwords must include at least one lowercase, one uppercase, and one number.
+
+Special characters such as < or ' are blocked during registration for double protection.
+
+Input sanitization for XSS protection:
+
+User input is sanitized using htmlspecialchars() to prevent cross-site scripting, which complements SQL protection by preventing malicious code injection in output.
+
+Error handling without revealing sensitive info:
+Database errors are handled safely so that detailed SQL errors are not exposed to users, reducing information leaks.
+
+Result: These measures eliminate SQL injection vulnerabilities while keeping the login and registration system functional and secure.

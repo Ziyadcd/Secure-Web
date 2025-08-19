@@ -1,4 +1,6 @@
 <?php
+include 'Security_headers.php';
+
 session_start();
 header("X-Content-Type-Options: nosniff");
 if($_SESSION["Us"] === NULL){
@@ -61,7 +63,7 @@ $SFF=$conn->query("select * from users order by Score DESC limit 3");
     <audio src="../Music/mons.mp3" id="mons"></audio>
         <audio src="../Music/sle.mp3" id="enm"></audio>
         <audio src="../Music/amb.mp3" id="stick"></audio>
-        <audio src="../Music/enm.mp3" id="enm2"></audio>
+        <audio src="../Music/enm.wav" id="enm2"></audio>
     <p>Space Game</p>
     <p class="Pre"id="Pre" style="color: White;
     position: absolute;
@@ -75,7 +77,7 @@ $SFF=$conn->query("select * from users order by Score DESC limit 3");
     right:470px;
          cursor: pointer;" id="boss"></p>
    <h4 class="rank" id="rank"></h4>
-   <audio src="../Music/Man.mp3" id="man"></audio>
+   <audio src="../Music/sle.mp3" id="man"></audio>
    <audio src="../Music/las.mp3" id="las"></audio>
    <audio src="../Music/epic.mp3" id="epic"></audio>
    <canvas id="myCanvas" width="250" height="150" style="border:1px solid white; background-color:none;"></canvas>

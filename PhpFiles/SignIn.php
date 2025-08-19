@@ -1,4 +1,6 @@
 <?php
+include 'Security_headers.php';
+
 session_set_cookie_params([
     "lifetime"=>3600,
     "path"=>"/",
@@ -8,6 +10,11 @@ session_set_cookie_params([
 session_start();
 header("X-Content-Type-Options: nosniff");
 session_regenerate_id(true);
+$redis = new Redis();
+$redis->connect('127.0.0.1', 6379);
+if(!$redis->ping()){
+    die("You Need To active Your Redis");
+}
 $ip = $_SERVER["REMOTE_ADDR"] ?? "UNKNOWN";
 $Ver = $_SESSION["Ver"] ?? -1;
 unset($_SESSION["Ver"]);
@@ -27,6 +34,7 @@ $fff=false;
 if($result = $B->fetch_assoc()){
    
     $L=$result["nom"];
+    $JA=(int)$redis->get($L);
      if(($timeB = $result["Btime"]) != NULL){
           $Cal = new DateTime($result["Btime"]);
        $now = new DateTime();
@@ -35,7 +43,8 @@ if($result = $B->fetch_assoc()){
 $S->bind_param("s",$result["nom"]);
 $S->execute();
 $S->close();
-$_SESSION['login_attempts']=0;
+$JA=0;
+$redis->set($L,0);
     }else{
         $_SESSION["Ver"]=123;
         header("Location: SignIn.php");
@@ -43,7 +52,7 @@ exit();
     }
     }  
     
-if(password_verify($_POST["password"],$result["passwrd"]) && $_SESSION['login_attempts']<= 3 && $result["Btime"]===NULL){
+if(password_verify($_POST["password"],$result["passwrd"]) && $JA<= 3 && $result["Btime"]===NULL){
     $_SESSION["Key2"]=bin2hex(random_bytes(32));
     echo'<form id="send" action="UserN.php" method="POST">
         <input type="hidden" name="Key2"  value="'.$_SESSION["Key2"].'">
@@ -55,11 +64,11 @@ if(password_verify($_POST["password"],$result["passwrd"]) && $_SESSION['login_at
     
 $_SESSION["Us"] = $_POST["Nom"];
 exit();
-}else if(!password_verify($result["passwrd"],$_POST["password"]) && $_SESSION['login_attempts']<=3){
-    $_SESSION['login_attempts'] = ($_SESSION['login_attempts'] ?? 0) + 1;
+}else if(!password_verify($result["passwrd"],$_POST["password"]) && $JA<=3){
+    $JA=$redis->incr($L);
     $Ver = 2;
-}else if( $_SESSION['login_attempts']> 3 || $result["Btime"] != NULL){
-    $Ver = 2;
+}else if( $JA> 3 || $result["Btime"] != NULL){
+    $Ver = 123;
     $BAN = $conn->prepare("update users set Btime =?,ip_add=? where nom=?");
     $time = new DateTime();
     $time2 = $time->format("Y-m-d H:i:s");

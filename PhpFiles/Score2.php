@@ -1,4 +1,5 @@
 <?php
+include 'Security_headers.php';
 session_start();
 header("X-Content-Type-Options: nosniff");
 if($_SESSION["Us"] === NULL){

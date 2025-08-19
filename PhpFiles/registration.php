@@ -25,6 +25,8 @@
 
 <?php
 session_start();
+include 'Security_headers.php';
+
 header("X-Content-Type-Options: nosniff");
 $test=$_SESSION["testL"] ?? 3;
 if($test===1){

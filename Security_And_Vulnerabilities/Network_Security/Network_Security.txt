@@ -1,0 +1,26 @@
+Network Security Measures
+
+All unnecessary ports on the server are closed using a firewall, leaving only:
+
+Port 80 (HTTP)
+
+Port 443 (HTTPS)
+
+This ensures that external users cannot scan or access other services, reducing the attack surface.
+
+Nmap was used to test the server for open ports and vulnerabilities. The firewall configuration successfully blocks access to all non-essential ports.
+
+example using commande nmap:
+nmap -sS 192.168.30.116
+Starting Nmap 7.95 ( https://nmap.org ) at 2025-08-18 18:43 EDT
+Nmap scan report for 192.168.30.116 (192.168.30.116)
+Host is up (0.0018s latency).
+Not shown: 998 filtered tcp ports (no-response)
+PORT    STATE SERVICE
+80/tcp  open  http
+443/tcp open  https
+MAC Address: 43:GH:14:SD:FB:4S (AzureWave Technology)
+
+Nmap done: 1 IP address (1 host up) scanned in 5.37 seconds
+
+Combined with secure coding practices, this protects the application from network-level attacks and reconnaissance attempts.

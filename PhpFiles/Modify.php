@@ -1,4 +1,6 @@
 <?php
+include 'Security_headers.php';
+
 session_start();
 header("X-Content-Type-Options: nosniff");
  if(strlen($_POST["DTHIS"]) === 0){

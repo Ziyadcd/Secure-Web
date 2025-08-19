@@ -1,5 +1,7 @@
 <?php
 session_start();
+include 'Security_headers.php';
+
 header("X-Content-Type-Options: nosniff");
 if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["rech"])){
     if($_POST["rech"]===""){

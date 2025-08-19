@@ -1,5 +1,7 @@
 SPACE WEB – PHP & MySQL PROJECT
 
+By Ziyad Mouzoun
+
 Project Overview:
 -----------------
 Space Web is a web-based application built with PHP, MySQL, HTML, CSS, and JavaScript. 
@@ -37,6 +39,10 @@ Security Measures:
 - Session-based login attempt tracking to mitigate brute-force attacks.
 - Token-based access control for admin and protected pages.
 - Custom headers for extra security (e.g., X-Content-Type-Options: nosniff).
+- **Clickjacking protection with headers:**
+  - `X-Frame-Options: DENY`
+  - `Content-Security-Policy: frame-ancestors 'none'`
+  These prevent the site from being embedded in iframes.
 
 Security Testing:
 -----------------
@@ -45,11 +51,13 @@ Security Testing:
   - Session manipulation attempts
   - Unauthorized access to admin pages
   - Brute-force login attempts (simulated with Hydra)
+  - Clickjacking (iframe embedding tests)
 - Protections successfully prevented:
   - SQL injection
   - Cross-site scripting (XSS)
   - Brute-force attacks via session tracking
   - Unauthorized access using token verification
+  - Clickjacking via iframe embedding
 
 Setup Instructions:
 -------------------
@@ -58,6 +66,9 @@ Setup Instructions:
    $conn = new mysqli("DB_HOST", "DB_USERNAME", "DB_PASSWORD", "DB_NAME");
 3. Open SignIn.php or registration.php in a browser to test.
 4. Admin account username: 'admine'.
+5. (Optional but recommended) Install Redis for login attempt tracking:
+   - Ensure Redis server runs on 127.0.0.1:6379.
+   - PHP Redis extension must be enabled.
 
 Notes:
 ------

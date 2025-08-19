@@ -1,5 +1,7 @@
 <?php
 session_start();
+include 'Security_headers.php';
+
 header("X-Content-Type-Options: nosniff");
  if(strlen($_POST["DTHIS"]) === 0 ){
     header('location: SignIn.php');

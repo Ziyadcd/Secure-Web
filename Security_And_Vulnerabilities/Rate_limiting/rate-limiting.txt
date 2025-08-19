@@ -1,0 +1,35 @@
+Brute-force Protection Using Redis
+
+Initially, the login system was vulnerable to password-guessing attacks using tools like Hydra. Attackers could repeatedly try passwords without being blocked, which allowed them to discover valid credentials.
+Example :
+hydra -l Admine -P TSS.txt 192.168.33.136 http-post-form "/SIteW/PhpFiles/SignIn.php:Nom=^USER^&password=^PASS^:Wrong Password"
+Hydra v9.5 (c) 2023 by van Hauser/THC & David Maciejak - Please do not use in military or secret service organizations, or for illegal purposes (this is non-binding, these *** ignore laws and ethics anyway).
+
+Hydra (https://github.com/vanhauser-thc/thc-hydra) starting at 2025-08-18 14:58:44
+[DATA] max 16 tasks per 1 server, overall 16 tasks, 20 login tries (l:1/p:20), ~2 tries per task
+[DATA] attacking http-post-form://192.168.33.136:80/SIteW/PhpFiles/SignIn.php:Nom=^USER^&password=^PASS^:Wrong Password
+[80][http-post-form] host: 192.168.11.106   login: Admine   password: Root
+1 of 1 target successfully completed, 1 valid password found
+Hydra (https://github.com/vanhauser-thc/thc-hydra) finished at 2025-08-18 14:58:47
+
+here Password has been found easly and My site Did not even notice
+
+To mitigate this, I integrated Redis for rate-limiting login attempts per user. Here's how it works:
+
+Track attempts in Redis: Each username is stored as a key in Redis. The value represents the number of failed login attempts.
+
+Increment on failure: Every time a user enters a wrong password, the Redis counter increases (INCR).
+
+Temporary lockout: If failed attempts exceed a threshold (e.g., 3), the account is temporarily banned for a set time.
+
+Reset on success or timeout: On successful login, or when the ban period expires, the Redis counter is reset to 0.
+
+Example snippet
+
+$JA = (int)$redis->get($username);
+if($JA <= 3 && password_verify($password, $hash)) {
+    $redis->set($username, 0); // reset on success
+} else {
+    $JA = $redis->incr($username); // increment on failure
+    if($JA > 3) { /* temporary ban */ }
+}

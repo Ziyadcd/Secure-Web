@@ -1,0 +1,23 @@
+Admin Panel Features
+
+The project includes a secure Admin Panel accessible only to users with the admine account. Security is enforced using login tokens, so any attempt to access the page without a valid token will be blocked.
+
+Key functionalities of the Admin Panel:
+
+User Management:
+
+The admin can delete users.
+
+The admin can temporarily ban users, updating the database with the ban timestamp and user IP.
+
+Online/Offline Status:
+
+The admin can see whether each user is currently online or offline.
+
+Online status is calculated based on the session activity and last-seen timestamp.
+
+Suspicious Input Detection:
+
+If a user enters special characters in inputs such as comments (e.g., < or '), a “suspected” tag appears next to their username.
+
+This allows the admin to quickly identify potential malicious attempts while maintaining double protection using htmlspecialchars().

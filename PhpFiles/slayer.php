@@ -1,5 +1,7 @@
 <?php
 session_start();
+include 'Security_headers.php';
+
 header("X-Content-Type-Options: nosniff");
 if($_SESSION["Us"] === NULL){
     header("location: SignIn.php");
